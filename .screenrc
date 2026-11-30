@@ -1,0 +1,49 @@
+defshell -bash
+startup_message off
+altscreen on
+
+shelltitle "terminal"
+
+# Allow bold colors - necessary for some reason
+attrcolor b ".I"
+
+# Tell screen how to set colors. AB = background, AF=foreground
+termcapinfo xterm 'Co#256:AB=\E[48;5;%dm:AF=\E[38;5;%dm'
+
+# Enables use of shift-PgUp and shift-PgDn
+termcapinfo xterm|xterms|xs|rxvt ti@:te@
+
+# Erase background with current bg color
+defbce "on"
+
+# Enable 256 color term
+term screen-256color
+
+# Cache 30000 lines for scroll back
+defscrollback 30000
+
+hardstatus alwayslastline 
+# Very nice tabbed colored hardstatus line
+hardstatus string '%{= Kd} %{= Kd}%-w%{= Kr}[%{= KW}%n %t%{= Kr}]%{= Kd}%+w %-= %{KG}'
+
+# change command character from ctrl-a to ctrl-b (emacs users may want this)
+#escape ^Bb
+
+# Hide hardstatus: ctrl-a f 
+bind f eval "hardstatus ignore"
+# Show hardstatus: ctrl-a F
+bind F eval "hardstatus alwayslastline"
+
+# unbind the x key, which locks the terminal
+bind ^x
+bind x
+
+# Arrows to move between screen splits
+# -t option disables the timer so you have more time between Ctrl+a and arrows
+bindkey -t "^A^[OC" focus right
+bindkey -t "^A^[OD" focus left
+bindkey -t "^A^[OA" focus up
+bindkey -t "^A^[OB" focus down
+
+# Detach and Re-attach without losing the regions/windows layout
+layout save default 
