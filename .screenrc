@@ -1,6 +1,8 @@
 defshell -bash
 startup_message off
 altscreen on
+truecolor on
+defbce on
 
 shelltitle "terminal"
 
